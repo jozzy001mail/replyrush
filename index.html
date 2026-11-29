@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReplyRush — Best Replies for Any Message</title>
+<meta name="description" content="Get natural, funny, confident, mature and friendly reply ideas for everyday messages. Free and no sign-up.">
+<meta name="keywords" content="what should I reply, reply generator, text reply ideas, funny replies, message replies">
+<style>
+:root{--bg:#070b16;--card:#10182b;--line:#273554;--muted:#9aa8c8;--text:#f8faff;--accent:#765cff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:radial-gradient(circle at 50% -10%,#1b2450 0,#070b16 40%);color:var(--text)}
+.wrap{max-width:1000px;margin:auto;padding:20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:8px 0 55px}.logo{font-size:24px;font-weight:950;letter-spacing:-1px}.logo span{color:#8e79ff}.navbtn{color:#dbe1f5;text-decoration:none;border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:13px}
+.hero{text-align:center}.badge{display:inline-block;border:1px solid #38456b;background:#111a31;color:#bdc8e8;border-radius:999px;padding:8px 13px;font-size:13px;margin-bottom:18px}
+h1{font-size:clamp(42px,8vw,76px);line-height:.95;letter-spacing:-3px;margin:0 auto 20px;max-width:800px}
+.hero p{color:var(--muted);font-size:18px;line-height:1.6;max-width:680px;margin:0 auto}
+.card{max-width:780px;margin:34px auto 20px;padding:22px;background:rgba(16,24,43,.94);border:1px solid var(--line);border-radius:24px;box-shadow:0 25px 80px #0008}
+textarea{width:100%;min-height:145px;background:#080e1d;color:white;border:1px solid #34415f;border-radius:16px;padding:17px;font-size:16px;outline:none;resize:vertical}textarea:focus{border-color:#806dff}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.tag{cursor:pointer;border:1px solid #33415f;background:#151f37;color:#dce4ff;border-radius:999px;padding:9px 13px}.tag.active{background:#765cff;border-color:#765cff;color:white}
+.main{width:100%;border:0;border-radius:15px;background:linear-gradient(135deg,#806aff,#5e47e8);color:#fff;font-size:17px;font-weight:850;padding:15px;cursor:pointer}
+.results{display:grid;gap:12px;margin-top:18px}.reply{background:#0a1122;border:1px solid #2d3a5a;border-radius:16px;padding:16px;line-height:1.5;cursor:pointer;transition:.15s}.reply:hover{transform:translateY(-1px);border-color:#6f5cf1}.reply small{display:block;color:#7f8eaf;margin-top:8px}
+.ad{margin:28px 0;padding:25px;border:1px dashed #3a4663;border-radius:17px;text-align:center;color:#65728f;font-size:11px;letter-spacing:1px}.ad span{font-size:12px;letter-spacing:0}
+.section{padding:45px 0}.section h2{text-align:center;font-size:30px;margin:0 0 10px}.section>p{text-align:center;color:var(--muted);margin:0 auto 25px;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature,.category{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.feature b{display:block;margin-bottom:7px}.feature span{color:var(--muted);font-size:14px;line-height:1.5}
+.category{cursor:pointer}.category b{display:block}.category span{display:block;color:#8593b3;font-size:13px;margin-top:6px}
+.faq{border-top:1px solid var(--line);padding:17px 0}.faq button{width:100%;background:none;border:0;color:white;text-align:left;font-size:16px;font-weight:700;cursor:pointer;padding:0}.answer{display:none;color:var(--muted);line-height:1.6;padding-top:10px}.answer.open{display:block}
+footer{text-align:center;color:#667391;font-size:13px;padding:35px 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding:16px}nav{padding-bottom:40px}h1{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">Reply<span>Rush</span><small style="display:block;font-size:10px;color:#7f8cab;letter-spacing:0">by Jozzy</small></div><a class="navbtn" href="#categories">Explore replies</a></nav>
+
+<section class="hero">
+<div class="badge">⚡ Free • No sign-up • Copy-ready</div>
+<h1>Never run out of things to say.</h1>
+<p>Paste any message and get natural reply ideas in seconds. Choose the vibe that fits you.</p>
+</section>
+
+<div class="card">
+<textarea id="msg" placeholder='Try: “How was your night?” or “Why did you leave me on read?”'></textarea>
+<div class="toolbar">
+<button class="tag active" data-tone="Natural">🙂 Natural</button>
+<button class="tag" data-tone="Funny">😂 Funny</button>
+<button class="tag" data-tone="Confident">😎 Confident</button>
+<button class="tag" data-tone="Mature">✨ Mature</button>
+<button class="tag" data-tone="Savage">🔥 Savage</button>
+<button class="tag" data-tone="Friendly">🤝 Friendly</button>
+</div>
+<button class="main" onclick="generate()">Generate replies →</button>
+<div id="results" class="results"></div>
+</div>
+
+<div class="ad">ADVERTISEMENT<br><span>Reserved ad space</span></div>
+
+<section class="section" id="categories">
+<h2>Popular reply categories</h2>
+<p>Tap a category to load a ready-to-use prompt.</p>
+<div class="grid">
+<div class="category" onclick="loadPrompt('How was your night?')"><b>🌙 Night & morning</b><span>“How was your night?”</span></div>
+<div class="category" onclick="loadPrompt('Why did you leave me on read?')"><b>👀 Left on read</b><span>Awkward texting moments</span></div>
+<div class="category" onclick="loadPrompt('I miss you')"><b>❤️ Relationship</b><span>Sweet and natural responses</span></div>
+<div class="category" onclick="loadPrompt('What are you doing?')"><b>💬 Casual chat</b><span>Keep conversations going</span></div>
+<div class="category" onclick="loadPrompt('You are funny')"><b>😂 Compliments</b><span>Funny ways to respond</span></div>
+<div class="category" onclick="loadPrompt('Can we talk?')"><b>😬 Serious messages</b><span>Calm, mature responses</span></div>
+</div>
+</section>
+
+<div class="ad">ADVERTISEMENT<br><span>Reserved ad space</span></div>
+
+<section class="section">
+<h2>Why people use ReplyRush</h2>
+<div class="grid">
+<div class="feature"><b>⚡ Fast</b><span>Get several options without spending ages thinking about what to type.</span></div>
+<div class="feature"><b>🎭 Different vibes</b><span>Switch between funny, confident, mature, savage, friendly and natural.</span></div>
+<div class="feature"><b>📋 One-tap copy</b><span>Tap any answer to copy it straight to your clipboard.</span></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Frequently asked questions</h2>
+<div class="faq"><button onclick="faq(this)">Is ReplyRush free? ＋</button><div class="answer">Yes. This starter version is designed to be free and requires no sign-up.</div></div>
+<div class="faq"><button onclick="faq(this)">Do I need an account? ＋</button><div class="answer">No account is required for the basic reply generator.</div></div>
+<div class="faq"><button onclick="faq(this)">Can I use the replies? ＋</button><div class="answer">Yes. The generated examples are intended as suggestions that you can edit to match your own conversation.</div></div>
+</section>
+
+<footer>ReplyRush © 2026 • Built by Jozzy • Free reply ideas for everyday conversations</footer>
+</div>
+
+<script>
+let tone='Natural';
+const examples={
+Natural:["Honestly, it was pretty good. How was yours?","Not bad at all. How about you?","It was alright, just taking things easy. What about you?"],
+Funny:["I survived 😂 That already makes it a successful night.","Peaceful for once. My brain finally gave me a day off 😂","Could’ve been better, but at least I made it through."],
+Confident:["It went well. I’m feeling good today. How about yours?","Pretty solid. I had a good night. What about you?","It was good. Hope yours was just as good."],
+Mature:["It was calm and restful. I hope yours went well too.","Quite peaceful, actually. I woke up feeling refreshed. How was yours?","It was a good night. I appreciate you asking."],
+Savage:["Why, were you checking on me? 😂","Better than your response time, apparently.","I’ll tell you, but you have to earn the full story 😂"],
+Friendly:["It was good! How was yours?","Pretty nice, honestly. Hope you had a good one too!","It was alright 😊 What did you get up to?"]
+};
+document.querySelectorAll('.tag').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tag').forEach(x=>x.classList.remove('active'));b.classList.add('active');tone=b.dataset.tone});
+function loadPrompt(x){document.getElementById('msg').value=x;document.getElementById('msg').scrollIntoView({behavior:'smooth',block:'center'});}
+function generate(){
+ const m=document.getElementById('msg').value.trim();
+ const box=document.getElementById('results');
+ if(!m){box.innerHTML='<div class="reply">Type a message first, then hit Generate replies.</div>';return}
+ let list=examples[tone]||examples.Natural;
+ if(/miss you/i.test(m)) list=tone==='Funny'?["That sounds like a you problem 😂","Miss me that much already?"]:["I miss you too.","That’s sweet. I’ve been thinking about you too."];
+ if(/read/i.test(m)) list=tone==='Savage'?["I was giving you time to miss me 😂","My bad, I was busy being mysterious."]:["Sorry, I got caught up with something.","I saw it, I just didn’t know what to say yet."];
+ box.innerHTML=list.map(x=>`<div class="reply" onclick="copyReply(this)">${x}<small>Tap to copy</small></div>`).join('');
+}
+async function copyReply(el){try{await navigator.clipboard.writeText(el.firstChild.textContent.trim());el.querySelector('small').textContent='Copied ✓'}catch(e){el.querySelector('small').textContent='Select and copy'} }
+function faq(btn){btn.nextElementSibling.classList.toggle('open')}
+</script>
+</body>
+</html>
