@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ReplyRush — Best Replies for Any Message</title>
-<meta name="description" content="Get natural, funny, confident, mature and friendly reply ideas for everyday messages. Free and no sign-up.">
-<meta name="keywords" content="what should I reply, reply generator, text reply ideas, funny replies, message replies">
+<meta name="description" content="Get natural, funny, confident, mature and friendly reply ideas for everyday messages. 100+ situations, 6 tones, free and no sign-up.">
+<meta name="keywords" content="what should I reply, reply generator, text reply ideas, funny replies, message replies, replies to I miss you, replies to how are you">
+<meta property="og:title" content="ReplyRush — Best Replies for Any Message">
+<meta property="og:description" content="Paste any message and get natural reply ideas in seconds. 100+ situations, 6 tones. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://replyrush-seven.vercel.app/">
+<link rel="canonical" href="https://replyrush-seven.vercel.app/">
 <style>
 :root{--bg:#070b16;--card:#10182b;--line:#273554;--muted:#9aa8c8;--text:#f8faff;--accent:#765cff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:radial-gradient(circle at 50% -10%,#1b2450 0,#070b16 40%);color:var(--text)}
@@ -19,6 +24,9 @@ textarea{width:100%;min-height:145px;background:#080e1d;color:white;border:1px s
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.tag{cursor:pointer;border:1px solid #33415f;background:#151f37;color:#dce4ff;border-radius:999px;padding:9px 13px}.tag.active{background:#765cff;border-color:#765cff;color:white}
 .main{width:100%;border:0;border-radius:15px;background:linear-gradient(135deg,#806aff,#5e47e8);color:#fff;font-size:17px;font-weight:850;padding:15px;cursor:pointer}
 .results{display:grid;gap:12px;margin-top:18px}.reply{background:#0a1122;border:1px solid #2d3a5a;border-radius:16px;padding:16px;line-height:1.5;cursor:pointer;transition:.15s}.reply:hover{transform:translateY(-1px);border-color:#6f5cf1}.reply small{display:block;color:#7f8eaf;margin-top:8px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.row small{margin-top:0}
+.sharebtn{background:#1a2440;border:1px solid #33415f;color:#dce4ff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}.sharebtn:hover{border-color:#6f5cf1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.chip{cursor:pointer;border:1px solid #33415f;background:#151f37;color:#dce4ff;border-radius:999px;padding:8px 12px;font-size:13px}.chip:hover{border-color:#6f5cf1}
 .ad{margin:28px 0;padding:25px;border:1px dashed #3a4663;border-radius:17px;text-align:center;color:#65728f;font-size:11px;letter-spacing:1px}.ad span{font-size:12px;letter-spacing:0}
 .section{padding:45px 0}.section h2{text-align:center;font-size:30px;margin:0 0 10px}.section>p{text-align:center;color:var(--muted);margin:0 auto 25px;max-width:650px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature,.category{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.feature b{display:block;margin-bottom:7px}.feature span{color:var(--muted);font-size:14px;line-height:1.5}
@@ -27,6 +35,11 @@ textarea{width:100%;min-height:145px;background:#080e1d;color:white;border:1px s
 footer{text-align:center;color:#667391;font-size:13px;padding:35px 0}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding:16px}nav{padding-bottom:40px}h1{letter-spacing:-2px}}
 </style>
+<script type="module">
+import { inject, track } from "/vendor/analytics/index.mjs";
+inject();
+window.__rrTrack = track;
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -35,7 +48,7 @@ footer{text-align:center;color:#667391;font-size:13px;padding:35px 0}
 <section class="hero">
 <div class="badge">⚡ Free • No sign-up • Copy-ready</div>
 <h1>Never run out of things to say.</h1>
-<p>Paste any message and get natural reply ideas in seconds. Choose the vibe that fits you.</p>
+<p>Paste any message and get natural reply ideas in seconds. 100+ situations, 6 tones — choose the vibe that fits you.</p>
 </section>
 
 <div class="card">
@@ -58,13 +71,25 @@ footer{text-align:center;color:#667391;font-size:13px;padding:35px 0}
 <h2>Popular reply categories</h2>
 <p>Tap a category to load a ready-to-use prompt.</p>
 <div class="grid">
-<div class="category" onclick="loadPrompt('How was your night?')"><b>🌙 Night & morning</b><span>“How was your night?”</span></div>
+<div class="category" onclick="loadPrompt('How was your night?')"><b>🌙 Night &amp; morning</b><span>“How was your night?”</span></div>
 <div class="category" onclick="loadPrompt('Why did you leave me on read?')"><b>👀 Left on read</b><span>Awkward texting moments</span></div>
-<div class="category" onclick="loadPrompt('I miss you')"><b>❤️ Relationship</b><span>Sweet and natural responses</span></div>
-<div class="category" onclick="loadPrompt('What are you doing?')"><b>💬 Casual chat</b><span>Keep conversations going</span></div>
-<div class="category" onclick="loadPrompt('You are funny')"><b>😂 Compliments</b><span>Funny ways to respond</span></div>
-<div class="category" onclick="loadPrompt('Can we talk?')"><b>😬 Serious messages</b><span>Calm, mature responses</span></div>
+<div class="category" onclick="loadPrompt('I miss you')"><b>❤️ I miss you</b><span>Sweet and natural responses</span></div>
+<div class="category" onclick="loadPrompt('I had a great time tonight')"><b>💌 First date</b><span>Follow-ups that keep it going</span></div>
+<div class="category" onclick="loadPrompt('Nice try')"><b>😂 Funny comebacks</b><span>Quick replies that land</span></div>
+<div class="category" onclick="loadPrompt('I am sorry')"><b>🙏 Apology</b><span>Sincere ways to say sorry</span></div>
+<div class="category" onclick="loadPrompt('Happy birthday!')"><b>🎂 Birthday</b><span>Funny, sweet and classy wishes</span></div>
+<div class="category" onclick="loadPrompt('You are cute')"><b>😘 Flirty</b><span>Replies for your crush</span></div>
+<div class="category" onclick="loadPrompt('I have an exam tomorrow')"><b>🎓 School &amp; friends</b><span>Exams, homework, best friends</span></div>
+<div class="category" onclick="loadPrompt('How are you?')"><b>💬 How are you</b><span>More than just “fine”</span></div>
+<div class="category" onclick="loadPrompt('What are you doing?')"><b>🤔 What are you doing</b><span>Keep conversations going</span></div>
+<div class="category" onclick="loadPrompt('You are so smart')"><b>🌟 Compliments</b><span>Replies to kind words</span></div>
 </div>
+</section>
+
+<section class="section" id="all">
+<h2>All 100+ reply situations</h2>
+<p>Tap any situation to load it into the generator.</p>
+<div class="chips" id="allSituations"></div>
 </section>
 
 <div class="ad">ADVERTISEMENT<br><span>Reserved ad space</span></div>
@@ -83,34 +108,66 @@ footer{text-align:center;color:#667391;font-size:13px;padding:35px 0}
 <div class="faq"><button onclick="faq(this)">Is ReplyRush free? ＋</button><div class="answer">Yes. This starter version is designed to be free and requires no sign-up.</div></div>
 <div class="faq"><button onclick="faq(this)">Do I need an account? ＋</button><div class="answer">No account is required for the basic reply generator.</div></div>
 <div class="faq"><button onclick="faq(this)">Can I use the replies? ＋</button><div class="answer">Yes. The generated examples are intended as suggestions that you can edit to match your own conversation.</div></div>
+<div class="faq"><button onclick="faq(this)">Can I share a reply? ＋</button><div class="answer">Yes — tap Share on any reply to send it with your phone's share sheet, or copy it with the site link.</div></div>
 </section>
 
 <footer>ReplyRush © 2026 • Built by Jozzy • Free reply ideas for everyday conversations</footer>
 </div>
 
+<script src="data.js"></script>
 <script>
 let tone='Natural';
-const examples={
-Natural:["Honestly, it was pretty good. How was yours?","Not bad at all. How about you?","It was alright, just taking things easy. What about you?"],
-Funny:["I survived 😂 That already makes it a successful night.","Peaceful for once. My brain finally gave me a day off 😂","Could’ve been better, but at least I made it through."],
-Confident:["It went well. I’m feeling good today. How about yours?","Pretty solid. I had a good night. What about you?","It was good. Hope yours was just as good."],
-Mature:["It was calm and restful. I hope yours went well too.","Quite peaceful, actually. I woke up feeling refreshed. How was yours?","It was a good night. I appreciate you asking."],
-Savage:["Why, were you checking on me? 😂","Better than your response time, apparently.","I’ll tell you, but you have to earn the full story 😂"],
-Friendly:["It was good! How was yours?","Pretty nice, honestly. Hope you had a good one too!","It was alright 😊 What did you get up to?"]
-};
+const TONEKEY={Natural:"N",Funny:"F",Confident:"C",Mature:"M",Savage:"S",Friendly:"Fr"};
+const SITE_URL="https://replyrush-seven.vercel.app/";
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function norm(s){return " "+s.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim()+" ";}
+function findSituation(m){
+  const n=norm(m); let best=null,bestScore=0;
+  for(const s of SITUATIONS){
+    let sc=0;
+    for(const k of s.k){ if(n.indexOf(" "+k+" ")>-1) sc+=k.split(" ").length; }
+    if(sc>bestScore){bestScore=sc;best=s;}
+  }
+  return best;
+}
 document.querySelectorAll('.tag').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tag').forEach(x=>x.classList.remove('active'));b.classList.add('active');tone=b.dataset.tone});
 function loadPrompt(x){document.getElementById('msg').value=x;document.getElementById('msg').scrollIntoView({behavior:'smooth',block:'center'});}
 function generate(){
  const m=document.getElementById('msg').value.trim();
  const box=document.getElementById('results');
  if(!m){box.innerHTML='<div class="reply">Type a message first, then hit Generate replies.</div>';return}
- let list=examples[tone]||examples.Natural;
- if(/miss you/i.test(m)) list=tone==='Funny'?["That sounds like a you problem 😂","Miss me that much already?"]:["I miss you too.","That’s sweet. I’ve been thinking about you too."];
- if(/read/i.test(m)) list=tone==='Savage'?["I was giving you time to miss me 😂","My bad, I was busy being mysterious."]:["Sorry, I got caught up with something.","I saw it, I just didn’t know what to say yet."];
- box.innerHTML=list.map(x=>`<div class="reply" onclick="copyReply(this)">${x}<small>Tap to copy</small></div>`).join('');
+ const sit=findSituation(m);
+ const key=TONEKEY[tone]||"N";
+ let list=(sit&&sit.r[key])||GENERIC[key]||GENERIC.N;
+ box.innerHTML=list.map(x=>'<div class="reply" onclick="copyReply(this)"><span class="rtext">'+esc(x)+'</span><div class="row"><small>Tap to copy</small><button class="sharebtn" onclick="event.stopPropagation();shareReply(this)">↗ Share</button></div></div>').join('');
+ if(window.__rrTrack){ try{ window.__rrTrack("reply_generated",{situation:sit?sit.id:"generic",tone:tone}); }catch(e){} }
 }
-async function copyReply(el){try{await navigator.clipboard.writeText(el.firstChild.textContent.trim());el.querySelector('small').textContent='Copied ✓'}catch(e){el.querySelector('small').textContent='Select and copy'} }
+async function copyReply(el){
+ const t=el.querySelector(".rtext");
+ const txt=t?t.textContent.trim():el.firstChild.textContent.trim();
+ const s=el.querySelector("small");
+ try{ await navigator.clipboard.writeText(txt); if(s) s.textContent='Copied ✓'; }
+ catch(e){ if(s) s.textContent='Select and copy'; }
+}
+async function shareReply(btn){
+ const el=btn.closest(".reply");
+ const txt=el.querySelector(".rtext").textContent.trim();
+ const shareText=txt+"\n\n— Reply via ReplyRush";
+ if(navigator.share){
+   try{ await navigator.share({text:shareText,url:SITE_URL}); return; }
+   catch(e){ if(e&&e.name==="AbortError") return; }
+ }
+ const fallback=txt+"\n\nGet replies like this: "+SITE_URL;
+ try{ await navigator.clipboard.writeText(fallback); btn.textContent='Copied ✓'; setTimeout(()=>{btn.textContent='↗ Share';},2000); }
+ catch(e){ btn.textContent='Copy failed'; }
+}
 function faq(btn){btn.nextElementSibling.classList.toggle('open')}
+(function(){
+ const c=document.getElementById("allSituations");
+ if(!c||typeof SITUATIONS==="undefined") return;
+ c.innerHTML=SITUATIONS.map((s,i)=>'<button class="chip" data-i="'+i+'">'+esc(s.t)+'</button>').join("");
+ c.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(b) loadPrompt(SITUATIONS[+b.dataset.i].t); });
+})();
 </script>
 </body>
 </html>
